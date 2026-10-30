@@ -670,7 +670,7 @@ defmodule Mailman.Attachment do
 
   defp get_attachment_data_via_http(url) do
     if is_valid_url?(url) do
-      case HTTPoison.get(url, recv_timeout: 60_000) do
+      case HTTPoison.get(url, [], recv_timeout: 60_000) do
         {:ok, response} ->
             case response.status_code do
             200 -> {:ok, response.body}

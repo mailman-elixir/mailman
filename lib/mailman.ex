@@ -20,7 +20,7 @@ defmodule Mailman do
   @doc """
   Delivers given email to all addresses and returns a list of Tasks.
   """
-  def deliver(email, context, :send_cc_and_bcc, extra_headers) do
+  def deliver(%Mailman.Email{} = email, context, :send_cc_and_bcc, extra_headers) do
     bcc_list = email.bcc
     cleaned_email = %Mailman.Email{email | bcc: []}
     config = Mailman.Context.get_config(context)
